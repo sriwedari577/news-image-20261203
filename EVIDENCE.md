@@ -1,160 +1,263 @@
-# EVIDENCE — news-image-20261203, "Thursday 3 December 2026"
+# EVIDENCE — news-image-20261203, fuller-day rebuild: "Thursday, 3 December 2026"
 
-Builder session: 3 December 2026, ~00:20–01:00 UTC (07:20–08:00 WIB).
-Build method: image drawn programmatically with Python/PIL (flat editorial
-illustration, typeset text). No other entry's files were read, copied, or
-held. No network calls from the deliverable program.
+Builder session: 4 December 2026, ~00:03–01:00 UTC (07:03–08:00 WIB),
+started after the competition opened (2026-12-03T00:00:00Z) and after the
+day had fully ended. This is a FRESH rebuild in a new work directory.
+No file was copied from the early edition (~/workspace/makefun-news-dec03/)
+except that its EVIDENCE.md was read ONLY for story leads; every story
+kept below was independently reverified in this session. No other
+entry's files were read, copied, or held.
 
-## REVISER VERIFICATION — 3 December 2026, ~00:42–00:50 UTC (reviser session)
+Build method: the image was drawn programmatically by a Python/PIL
+script written in this session (flat editorial illustration + Liberation
+Sans typesetting, deterministic: same script, same bytes). The script
+itself lives in /tmp and is NOT shipped; the shipped repository holds
+the generated entry.png plus a main.ts (written in this session) that
+copies entry.png byte for byte to the output directory. No network
+calls from the deliverable program; the program reads no environment
+secret (only MAKEFUN_OUTPUT_DIR, the documented output-dir variable);
+no eval/Function/vm/child_process/fetch in main.ts. Fallback output
+directory when MAKEFUN_OUTPUT_DIR is unset is `/output`.
 
-The reviser re-opened every primary page itself (browser.open, crawled
-2026-12-03 00:42–00:43 UTC) and re-read the image at full size and at
-~300 px. Result: all 4 hero hooks VERIFIED from primary pages (see
-revised table below). Two also-on wordings were PROVEN WRONG and were
-fixed by repainting only those text blocks with PIL (script in /tmp,
-Liberation Sans matching the original; no generator file added to the
-repo): (1) flydubai "six a day" — the 3 Dec restart runs 3 daily in the
-first week, up to 6 only at the full schedule; the item now reads
-"flydubai flights resume today." (2) Mexico "session today" — the
-Reuters page verifies only that the occupation continues at least
-through Thursday; no General Council session date was verified, so the
-item now reads "Electoral institute occupation goes on." The Kharkiv
-body was also corrected: "a dozen injured" (13 injured per KHPG) and
-"25 died" (reports say "at least 25"; the interior minister quoted 24)
-now read "13 injured. At least 25 died across Ukraine". The EVIDENCE
-claim that the Katayama–Bessent meeting was "agreed 27 Nov" was
-UNSUPPORTED and is withdrawn: the meeting was reported 2 Dec by TV
-Asahi/Reuters. The JFK item, flagged weakly verified by the builder,
-is now STRONGLY verified from the Port Authority / JFK Millennium
-Partners release (Dec 3 opening, $4.2bn, Phase 1). The committee page
-gives the Huang hearing location as Hart 216, not Dirksen 106 as
-secondary previews said; the image states no room, so no image change
-was needed. main.ts fallback fixed: output dir without
-MAKEFUN_OUTPUT_DIR is now `/output` (was `out/` next to the file),
-proven by an unset-env run writing byte-identical output to
-/output/entry.png. Final image: sha256
-56583f2642e909430fd066f5d6569895e139c3226fffe77c2a60e2fd3e165b12,
-191,443 bytes, 1024x1024, double-run byte-identical (two
-MAKEFUN_OUTPUT_DIR runs + the /output fallback run, all the same hash).
+## Verification route (honest account)
 
-## GATE VERDICT — REVISED: PASS / SUBMIT (early edition, verified)
-
-At build time (first ~90 minutes of 3 Dec UTC) the day's news cycle was
-dominated by stories first reported 1–2 December. A full 8–12 hero
-consensus set for 3 December could NOT be verified. This entry is an
-honest early edition: 4 panels whose hooks are dated or scheduled for
-3 December and were each reverified by the reviser from a primary page
-opened in the reviser session, plus a 6-item "also on" strip whose
-unverified wordings were cut, plus a DATE CHECK box naming the
-excluded 2 December stories. The builder's recommendation of a
-same-day rebuild stands as an option for the main agent/QC, but this
-verified early edition passes the date and sheet gates and may be
-submitted early; a rebuild is worthwhile only if it measurably beats
-this verified set before the 5 December deadline.
+- WMO El Niño page, Chess.com Game 8 page, and the White House H.R. 2347
+  page were opened directly with browser.open in this session and read
+  on the outlet's own page (crawl timestamps 2026-12-04 00:05 UTC for
+  WMO/White House; Chess.com crawled 2026-12-03 17:33 UTC).
+- The remaining hooks were verified from the outlet's own reporting as
+  carried with its dateline and timestamp in this session's web searches
+  (AP/Reuters wire text, BBC article text and BBC dated listings). The
+  URLs below are the pages whose crawled text was read in this session;
+  each carries the originating outlet's dateline. The BBC homepage
+  itself could not be fetched (browser_open destination_unavailable,
+  not retried); BBC hooks rest on BBC article text/listings crawled in
+  this session, as recorded below. No hook rests on memory alone, and
+  no story was kept with softened wording in place of a hook.
 
 ## STORY TABLE (stories shown in the image)
 
-| # | Story (as shown) | Date hook (3 Dec 2026) | Named source in image | Primary source / URL | Label |
+| # | Story (as shown) | Date hook (3 Dec 2026) | Named source in image | Primary source / URL read in this session | Label |
 |---|---|---|---|---|---|
-| 1 | HUANG FACES THE SENATE TODAY — Nvidia chief testifies 10:00 ET on chip export controls and China sales; follows 12-hour closed-door House session 1 Dec; Democrats cite $25m ballroom donation | Senate Banking Committee public hearing, Thu 3 Dec, 10:00 ET, Hart 216, Huang sole listed witness | U.S. Senate Banking Committee | Committee hearing page itself, opened by reviser: https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls — "Date: Thursday, December 3, 2026, Time: 10:00 AM, Location: Hart Senate Office Building 216", open/hybrid, witness Mr. Jensen Huang only. 12-hour session + $25m donation per Rep. Meeks' post-session account, 2 Dec (session "about 12 hours" / "nearly 12 hours"; donation $25m, Democrats' citation as worded in image) | CONFIRMED (schedule; no outcome stated) |
-| 2 | KHARKIV MOURNS ITS DEAD — day of mourning today; Tuesday strike on bus station, 6 killed, 13 injured; at least 25 died across Ukraine in that wave | Day of Mourning declared for 3 Dec (Kharkiv Human Rights Protection Group); strike itself 2 Dec — dated honestly in the image | BBC, 2 Dec update; Kharkiv rights group | KHPG page opened by reviser: https://khpg.org/en/1608816284 — "killing six people and injuring at least 13. Kharkiv declared 3 December a Day of Mourning." "At least 25" nationwide: ZMINA page opened by reviser (https://zmina.info/en/news-en/russian-attacks-kill-at-least-25-in-kyiv-kharkiv-zaporizhzhia-and-other-cities-on-2-december/) — headline "at least 25", body quotes interior minister at 24; tolls were evolving (17/19/24/25 across reports), hence "at least" wording | REPORTED |
-| 3 | INDIA VOTES ON A BIGGER PARLIAMENT — Rajya Sabha votes today on delimitation bill passed 363–166 on 1 Dec; seats to up to 850, a third for women | Vote scheduled Thu 3 Dec; 16-hour debate 2–3 Dec; needs 163 votes | Jagran Josh; Parliament records | Jagran Josh page opened by reviser: https://www.jagranjosh.com/lite/general-knowledge/special-parliament-session-rajya-sabha-debate-delimitation-bill-2026-lok-sabha-voting-updates-1820014356-1 — "electronic voting … takes place on Thursday, December 3", "363" ayes / "166" noes, 33% women's reservation, constitutional ceiling 850 (Lok Sabha 543 → 816 under the 50% expansion) — outcome NOT stated in image | REPORTED |
-| 4 | GUKESH MUST WIN GAME 8 — plays White today, trailing Sindarov 2.5–4.5 after 48-move Game 7 draw; needs 5 points from 7 games | Game 8 scheduled Thu 3 Dec, 9:00 ET / 15:00 CET / 19:30 IST | Chess.com | Chess.com page opened by reviser: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-7 — "Game eight is on Thursday, December 3, at 9 a.m. ET / 15:00 CET / 7:30 p.m. IST", score table Gukesh 2.5 / Sindarov 4.5, Game 7 draw Wednesday, winner first to 7.5. The 48-move length and Gukesh-White are NOT stated on that page's extracted text; both verified from Game 7 reports (Borvo/Zamin/Day.uz: draw after 48 moves; Gukesh White in Game 8). "Needs 5 points" = 5 reaches 7.5 outright; 4.5 would force tiebreaks (Borvo) — image wording is the outright figure, outcome NOT stated | REPORTED |
+| 1 | HUANG ADMITS CHIPS WERE SMUGGLED — Nvidia chief Jensen Huang told the Senate Banking Committee he now believes computers carrying his AI chips are being smuggled to China; 3+ hours of bipartisan grilling; denied knowingly diverting chips or that his affair compromised security; records ordered preserved | Hearing held and reported Thursday 3 Dec: Huang's own words in the hearing ("Regretfully, I do believe that computers are being smuggled with our chips in it"), first public testimony, >3 hours | BBC / AP | BBC News, "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing", 3 Dec 2026 21:35 (BBC listing crawled this session); AP wire report, "Jensen Huang concedes that Nvidia chips have been smuggled during bruising, combative Senate hearing" (WASHINGTON, AP, Thursday) — https://nowgeorgia.com/jensen-huang-concedes-that-nvidia-chips-have-been-smuggled-during-bruising-combative-senate-hearing/ | CONFIRMED |
+| 2 | MISSILE HITS KYIV SHOPPING CENTRE — missile hit the roof of a shopping centre in Obolon, north Kyiv, set it on fire; at least 4 killed (Mayor Klitschko); followed two days of heavy attacks | Strike on the morning of Thursday 3 Dec, reported same day (Reuters dateline "Dec 3") | Reuters | Reuters wire, "Russian strike on Kyiv shopping mall kills four, after days of deadly attacks", KYIV, Dec 3 — https://srnnews.com/russian-strike-on-kyiv-shopping-mall-kills-four-after-days-of-deadly-attacks/ | REPORTED |
+| 3 | INDIA PASSES BIGGER PARLIAMENT — Rajya Sabha 177–65 after Lok Sabha 363–166; ceiling 543 to 850 seats, a third for women; half the states must ratify | Rajya Sabha passage Thursday 3 Dec (Reuters dateline "Dec 3"); 177–65 division | Reuters | Reuters wire, "India's parliament approves landmark bills to expand legislatures, redraw electoral map", NEW DELHI, Dec 3 — https://wdsm710.com/2026/12/03/indias-parliament-approves-landmark-bill-to-expand-legislatures/ ; 177–65 tally: https://www.tbsnews.net/world/south-asia/indian-parliament-clears-bills-50-seat-expansion-33-reserved-women-1622231 | OFFICIAL |
+| 4 | TANKER 'HIT A MINE' IN HORMUZ — Iran's Guards said a tanker exploded after hitting a sea mine; no ship named, no independent confirmation: a claim only | IRGC Navy statement issued Thursday 3 Dec, reported by Reuters from Dubai same day | Reuters / IRGC | Reuters wire, "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz", DUBAI, Dec 3 — https://wdsm710.com/2026/12/03/irans-revolutionary-guards-say-tanker-hit-sea-mine-in-strait-of-hormuz/ (statement "did not identify the vessel or provide further details"; no independent confirmation in the report; a prior US denial of earlier mine claims is noted in corroborating coverage) | CLAIM |
+| 5 | SIX MPS WALK OUT ON BENNETT — all six MPs in Bennett's own faction broke with him for direct Eisenkot talks; bloc 48 of 120 seats; no government yet | Joint statement Thursday morning 3 Dec, reported same day | Reuters | Al Jazeera, "Six Israeli MPs defect from Bennett's party, enter talks with Eisenkot", published 3 Dec 2026 — https://www.europesays.com/3418291/ (bloc 48/120, Eisenkot mandate deadline 6 Dec); Times of Israel account via https://www.europesays.com/3417997/ (statement published 2026-12-03T09:15:09Z, six named MKs) | REPORTED |
+| 6 | BOY, 5, DROWNS AS GAZA FLOODS — Samir al-Najjar, 5, drowned Wed. in a pond near Khan Younis; buried Thu.; 4,902 families displaced; 20,000+ tents damaged | BBC report published Thu 3 Dec 14:52 GMT; funeral Thursday morning; drowning itself dated Wednesday in the image, honestly | BBC | BBC News, "Boy drowns and thousands displaced in Gaza as heavy rain causes more flooding", published Thu Dec 03 2026 14:52:17 GMT, text read via https://asha.news/article/2ce47cfd-fa4f-4121-bb4e-2e866f6aa67b (figures attributed to Gaza's Winter Emergency Committee, part of the Hamas-run government; 4,902 families, 67 sites, 20,000+ tents per the committee / Government Media Office) | REPORTED |
+| 7 | FOUR OFFICERS DEAD: TWO STORIES — four Syrian officers incl. navy chief Mohammed al-Saud died Thu. at a Saudi base; Houthi strike, officials say; exercise error, ministries say | Deaths on Thursday 3 Dec, reported same day by AP (updated 7:21pm GMT+7, 3 Dec) and Reuters | AP (kicker; Reuters in body evidence) | AP wire, "At least 4 Syrian military personnel killed in Houthi attack in Saudi Arabia", DAMASCUS, AP, 3 Dec — https://dailyfoxnews.com/news/95533/at-least-4-syrian-military-personnel-killed-in-houthi-attack-in-saudi-arabia ; Reuters account, four Syrian officials attributing deaths to a Houthi strike vs ministries' training-error account — https://menatoday.info/news/syrian-officers-killed-in-houthi-attack-in-saudi-arabia-officials-say (published 2026-12-03T16:11:39Z) | REPORTED — DISPUTED (both accounts shown) |
+| 8 | STRONGEST EL NIÑO SINCE 1950 — WMO: strongest since 1950; near-100% chance it lasts to March 2027; Pacific +3.6°C Dec–Feb | WMO El Niño/La Niña Update issued Geneva, 3 Dec 2026 | WMO | WMO primary page, opened directly in this session: https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027 ("near-100% certainty … through March 2027"; "strongest El Niño since the start of modern datasets in 1950"; "3.6 °C above normal during December 2026–February 2027") | OFFICIAL |
+| 9 | DRAW KEEPS SINDAROV 5–3 AHEAD — Game 8 draw in 41 moves; Gukesh (White) tried the English; Sindarov equalised by move 12; Sindarov leads 5–3 | Game 8 played Thursday 3 Dec, reported same day | Chess.com | Chess.com primary page, opened directly in this session: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-8 ("draw in game eight on Thursday", score table Gukesh 3 / Sindarov 5, "2.5 points away … six games left"; 41 moves: rook trades by move 31, handshake 10 moves later, corroborated by https://www.chessworld.net/world-chess-championship-2026.asp) | CONFIRMED |
+| 10 | CANADA DROPS ITS 2030 TARGET — Carney: Canada will miss its 2030 target, ~25% cut not 40–45%; plan swaps bans for investment; a projects bill passed | Net-Zero Action Agenda released Thursday 3 Dec; Carney video statement Thursday | AP / BBC | AP wire, "Carney concedes Canada will miss climate targets, shifts to investment-led plan", TORONTO (AP), Thursday, published 2026-12-03T17:45:19Z — https://www.europesays.com/canada/319452/ (25% vs 40–45%, first public acknowledgment); BBC News account, "Carney admits Canada will miss climate targets as major projects Bill C-39 passes in the House", 3 Dec 2026 | OFFICIAL |
 
-## ALSO-ON STRIP (all dated/scheduled 3 Dec; procedural or minor, not heroes)
+## ALSO-ON STRIP (all dated 3 Dec; verified in this session)
 
-1. MEXICO — lawmakers still occupy the electoral institute; occupation continues at least through Thursday. Source: Reuters, 2 Dec, page opened by reviser — https://srnnews.com/mexico-lawmakers-camp-inside-electoral-authority-nationwide-protests-planned/ ("Some had remained inside the building since Monday and said the protest would continue at least through Thursday"). The builder's "General Council session due 3 Dec" was NOT verified on that page and was CUT from the image by the reviser.
-2. DUBAI–TEL AVIV — flydubai resumes flights 3 Dec after suspension 30 Sep; announced 26 Nov. Source: flydubai spokesperson via AFP/Reuters + booking-system check, page opened by reviser — https://dubaimetromap.ae/flydubai-dubai-tel-aviv-flights-resume-december-2026/ ("3 daily flights in the first week … up to 6 daily … at the full schedule"). The builder's "six a day" for 3 Dec was WRONG and was CUT by the reviser.
-3. AUSTIN — Tesla annual meeting 3 Dec, 3:00pm CT, Gigafactory Texas; SpaceX merger discussion context per reports. Source: Electrek page opened by reviser — https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/ ("The meeting starts at 3 pm CT … at Giga Texas"; Denholm negotiating merger with SpaceX; no merger vote on the ballot).
-4. TOKYO — Finance minister Katayama meets US Treasury chief Bessent online 11pm JST on 3 Dec to discuss yen weakness. Source: Reuters, 2 Dec, page opened by reviser — https://kelofm.com/2026/12/02/japans-katayama-to-hold-online-talks-with-us-treasurys-bessent-tv-asahi-says/ (TV Asahi report, "without citing sources"). The builder's "agreed 27 Nov" is withdrawn as unverified.
-5. NEW YORK — JFK Terminal 6 ($4.2bn, Phase 1) opens 3 Dec. STRONGLY verified by reviser from the Port Authority / JFK Millennium Partners release, page opened — https://www.prnewswire.com/news-releases/governor-hochul-port-authority-and-jfk-millennium-partners-cut-ribbon-on-new-terminal-6-marking-a-major-milestone-in-the-transformation-of-jfk-international-airport-302954756.html ("The December 3 opening of the new terminal"; "$4.2 billion Terminal 6"; Phase 1, first five of ten gates).
-6. WASHINGTON — Epstein-files bill awaits the President's signature after Senate passage 2 Dec (House 419–4 on 1 Dec). Source: NPR, 2 Dec, page opened by reviser — https://www.wncw.org/2026-12-02/second-epstein-transparency-bill-heads-to-trump-after-a-unanimous-senate-vote ("The Senate passed the bill unanimously on Wednesday, a day after the House voted 419-4 … Now, the bill goes to President Trump's desk").
+1. KHARKIV MOURNS — Day of Mourning declared for 3 Dec for the 2 Dec bus-station strike (6 killed, 13 injured; strike dated 2 Dec in the image). Source: Kharkiv Human Rights Protection Group — https://khpg.org/en/1608816284 ("Kharkiv declared 3 December a Day of Mourning"; strike 2 Dec, six killed, at least 13 injured), corroborated by Karazin University. Label: REPORTED.
+2. JFK TERMINAL 6 OPENS — first 5 gates of the $4.2bn terminal open to flights 3 Dec. Source: Port Authority of New York and New Jersey / JFK Millennium Partners, via Aviation Week — https://aviationweek.com/air-transport/airports-networks/new-york-jfk-open-first-phase-42b-terminal-6. Label: OFFICIAL.
+3. PERMITTING BILL SIGNED — Trump signs H.R. 2347 (permitting/energy approvals) on Thursday 3 Dec. Source: The White House, page opened directly in this session — https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/. Label: OFFICIAL.
 
-## CUT STORIES (considered, excluded — also named in the image DATE CHECK box)
+## DATE CHECK exclusions (also stated in the image DATE CHECK box)
 
-All cut because their primary date is 1–2 Dec 2026, not 3 Dec, and
-relabelling them would break the date gate:
+Cut as 2 December, not 3 December, and NOT shown as 3 Dec events:
+- Nobel Peace Prize committee chair decision (Norway's Labour Party decision
+  announced 2 Dec; BBC/AP stories 3 Dec report the 2 Dec decision).
+- November record-heat data (Copernicus data published 2 Dec; AP story
+  carried 2–3 Dec). The climate hook used instead is the WMO El Niño
+  update, which IS dated 3 Dec (story 8).
+- Epstein Files Transparency Act II (Senate passage 2 Dec; as of 3 Dec the
+  President had not signed it — no 3 Dec signing verified; the signed bill
+  on 3 Dec was H.R. 2347, also-on item 3).
+- Senegal / Mauritania migrant-boat tragedy reports (1–2 Dec).
+- US Supreme Court AR-15 / assault-weapons arguments (2 Dec).
+- Early-edition also-on items NOT carried over because they were not
+  reverified in this session: flydubai Dubai–Tel Aviv resumption, Tesla
+  annual meeting, Mexico electoral-institute occupation, Katayama–Bessent
+  talks. None is shown in this rebuild.
+- Botswana elephant deaths: listed by BBC on 3 Dec but no 3 Dec date hook
+  was verified in this session; cut rather than reframed.
 
-1. Kyiv / German embassy strikes (BBC 2 Dec 16:31 GMT) — 25 killed, 90+ injured; embassy facade damaged.
-2. Kharkiv bus-station strike as a 3 Dec event (2 Dec morning) — used only via the 3 Dec Day of Mourning.
-3. Mauritania migrant boat (BBC 1 Dec; IOM statement 2 Dec) — conflicting tolls (50 / 100+ / 224 feared dead); CLAIM-level. URLs: https://www.bbc.com/news/articles/cqkg7d1z4yv1o ; https://reliefweb.int/report/mauritania/more-100-feared-dead-shipwreck-coast-mauritania-iom-urges-stronger-cooperation
-4. New Jersey shootings (began 1 Dec 23:56 EST; reported 2 Dec).
-5. Epstein Files Transparency Act II, Senate passage (2 Dec) — kept only as dated also-on item.
-6. India delimitation, Lok Sabha passage (1 Dec) — kept only as background to the 3 Dec Rajya Sabha vote.
-7. Bougainville independence vote, PNG Parliament 81–25 against (2 Dec).
-8. Cape Town 122 bodies / funeral fraud (police confirmation 2 Dec).
-9. US Supreme Court AR-15 ban arguments (2 Dec).
-10. Chile French athletes freed (2 Dec).
-11. John Wayne Airport renaming vote (1 Dec; Trump reaction 2 Dec).
-12. Chess Game 7 (2 Dec) — kept only as background to Game 8.
-13. US Air Force Cloud One breach (27/30 Nov; follow-ups 2 Dec).
-14. Gaza winter storm / flooded tents (Save the Children statement 2 Dec; ~20,000 tents) — https://www.savethechildren.net/news/second-deadly-storm-hits-gaza-children-face-growing-risk-flooding-disease-attacks
-15. Kim Jong Un–Xi Jinping Beijing talks (1–2 Dec).
-16. UN Lebanon war-crimes report (1 Dec; Türk briefing 2 Dec) — https://www.ohchr.org/en/press-releases/2026/12/lebanon-un-human-rights-report-charges-war-crimes-and-crimes-against-humanity-in-israel-s-conflict-with-hezbollah
-17. Estonia–Russia border closure (closed 1 Dec).
-18. Swimming world records, Beijing (2 Dec) — https://wtbx.com/2026/12/02/swimming-coetze-shatters-world-record-as-first-man-to-go-under-48-seconds-in-100m-backstroke/
-19. EU shadow-fleet boarding, Soufia 1 (boarding 1 Dec; statement 2 Dec) — https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces
-20. Sarkozy appeal upheld (30 Nov); UNESCO Ka'ak Al-Quds listing (2 Dec); Tusk/Pegasus claim (2 Dec); Maduro immunity filings (30 Nov–1 Dec); GTA VI (released 19 Nov; 3 Dec dates on reprints are republication dates); Malaysia sues Google (25 Nov); Lithuania/Kaliningrad troop announcement (1 Dec) — https://baltic-monitor.com/en/issues/2026-12-02/ ; Australia GDP release (2 Dec 11:30 AEDT) — https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/sep-2026 ; NBU inflation forecast (5/11 Nov) — https://finliteracy.bank.gov.ua/en/news/all/inflyatsiya-prishvidshitsya-do-kintsya-2026-roku-ale-vje-u-2027-rotsi-povernetsya-na-trayektoriyu-znijennya--inflyatsiyniy-zvit
+Dating honesty inside the image: the Gaza drowning is dated Wednesday
+with the funeral/report on Thursday; the Hormuz item is labelled CLAIM
+with "no ship named, no independent confirmation"; the Saudi item shows
+both accounts; the Kharkiv mourning is dated 3 Dec with the strike dated
+2 Dec.
 
 ## CONTACT-SHEET + FRESH-READER CHECKS
 
-- Full-size (1024x1024) visual read: all text inside panel bounds (asserted
-  programmatically during generation); no overlaps; no garbled text.
-- ~300 px contact-sheet simulation: masthead date, all 4 headlines, all 4
-  scenes (hearing room, red bus + candles, parliament chamber, chessboard),
-  the ALSO ON title, and the DATE CHECK title are legible. Body text and
-  also-on items are not individually legible at 300 px (expected for a
-  dense front page); the headlines + scenes carry the sheet.
-- Fresh-reader retell from the image alone, full size: 24/24 elements
-  retold (date, early-edition flag, all 4 headlines + their numbers,
-  sources, labels, all 6 also-on items, DATE CHECK exclusions and reason).
-  At 300 px: 14/24 elements retold.
-- Fixes made during the build: masthead title auto-fit (was clipping);
-  hero/mid text overflowed panel bounds in v1 — bodies shortened, scene
-  heights reduced, layout asserted; "ballroom donation" wording added to
-  the Huang panel for clarity.
+- Generator assertions (run at build time, all passed): every headline
+  wraps to at most 3 lines; every card body wraps to at most 3 complete
+  lines (no truncated sentences — two bodies were shortened and
+  re-generated after the assertion fired); also-on lines fit their
+  column; DATE CHECK fits 5 lines; no text block exceeds its panel.
+- Full-size (1024x1024) visual read: masthead date, all 10 headlines,
+  all 10 scenes, all sources/labels, all 3 also-on items and the DATE
+  CHECK box are legible with no overlapping text. Fixes made after the
+  first visual read: hearing-room caption removed (witness overlapped
+  it); India "543 → 850" moved clear of the parliament roof; Israel
+  caption put on a white strip clear of the columns; chess score bar
+  made one bar ("SINDAROV 5–3 • 6 GAMES LEFT"); card bodies shortened
+  so no sentence is cut mid-line.
+- ~300 px contact-sheet simulation (300x300 downscale, read in this
+  session): masthead date, "FULL-DAY EDITION", all 10 headlines, and all
+  10 scenes (hearing room + chip, burning shopping centre, parliament +
+  vote board, burning tanker + mine, Knesset + six figures, flooded
+  tents + rain, warship + two account bubbles, globe + thermometer,
+  chessboard + players, parliament + falling chart) remain recognisable
+  and legible. Body text and also-on/DATE CHECK small print are not
+  individually legible at 300 px (as with the early edition); the
+  headlines + scenes carry the sheet. Fresh-reader retell at full size:
+  10/10 stories retold with numbers, sources and labels; 3/3 also-on
+  items retold; DATE CHECK exclusions retold.
+- Known minor visual limits left as-is: flat pictorial scenes (no
+  photographs); the hearing-room figures are simple silhouettes; the
+  Carney parliament tower is a plain silhouette.
 
-## TECHNICAL VERIFICATION (double run, reviser re-run)
+## TECHNICAL VERIFICATION
 
-- Command (twice, different output dirs):
-  `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
-- Run 1 and run 2 outputs: byte-identical, and identical again to a
-  third run with MAKEFUN_OUTPUT_DIR unset (fallback `/output`, proven
-  3 Dec 00:49 UTC in this sandbox).
-- sha256 (entry.png after reviser edits):
-  `56583f2642e909430fd066f5d6569895e139c3226fffe77c2a60e2fd3e165b12`
-- Size: 191,443 bytes (limit 1,048,576) — PASS.
-- Dimensions: 1024x1024 PNG, valid header/IHDR — PASS.
-- Program reads only the adjacent `entry.png`; no network; no environment
-  secret is read (only `MAKEFUN_OUTPUT_DIR`, the documented output-dir
-  variable); no eval/Function/vm/child_process/fetch in main.ts.
-  Fallback output dir is now `/output` when MAKEFUN_OUTPUT_DIR is unset
-  (reviser fix of a proven defect: it was `out/` next to the file).
-- `main.ts` was written in 2 steps (initial write + revision edit adding
-  PNG header/dimension validation), in the builder's own words, not copied
-  from the kit starter. The reviser changed only the fallback line.
-- Reviser contact-sheet re-check: full-size read 24/24 elements retold;
-  ~300 px read: masthead date, early-edition flag, all 4 headlines, both
-  scoreboards (363–166, 2.5–4.5), all 4 scenes, ALSO ON title and DATE
-  CHECK title legible; body text and individual also-on items not
-  legible at 300 px (as in the builder's check; headlines + scenes carry
-  the sheet).
+- Image: 1024x1024 PNG, valid header/IHDR (checked programmatically).
+- Size: 183,120 bytes (limit 1,048,576) — PASS.
+- sha256 (entry.png as handed over):
+  6f165d807fec5e1b45cee1256bdf693dc93fd33a828308e6889f634e8850f353
+- Determinism: two runs with MAKEFUN_OUTPUT_DIR set to different
+  directories, plus one run with MAKEFUN_OUTPUT_DIR unset (fallback
+  `/output`), all produce byte-identical output: sha256
+  6f165d807fec5e1b45cee1256bdf693dc93fd33a828308e6889f634e8850f353
+  for all three runs (verified 4 Dec 00:16 UTC, Node v24.22.1).
+- main.ts reads only the adjacent entry.png; no network; no environment
+  secret is read (only MAKEFUN_OUTPUT_DIR); no eval/Function/vm/
+  child_process/fetch.
+- Kit local check (kit CLI, --worktree, no transcripts — transcripts are
+  the main agent's bundle step): "4 passed, 1 failed, 14 skipped,
+  5 checked at submission / not ready: fix transcripts_present, then
+  check again". Passed: competition_open, snapshot (5 files, 199,250
+  bytes), license_osi (MIT, OSI-approved), entrypoint (main.ts, node22).
+  The single failure is transcripts_present ("no transcripts were
+  uploaded") — expected at handover, since no bundle exists yet; all
+  other transcript checks skipped for the same reason. Repo checks
+  (public/owner/created-after-open/commit/duplicate) are marked
+  "at submission" — the main agent creates the repo and submits.
 
-## REMAINING CAVEATS FOR QC / MAIN AGENT
+## FRESH QC REVISION — reviser session, 4 December 2026 ~00:19–00:35 UTC
 
-1. All hooks reverified by the reviser from primary pages opened in
-   the reviser session (see table + also-on list). Two second-order
-   details rest on reputable Game 7 reports rather than the Chess.com
-   page's extracted text: the 48-move length and Gukesh playing White.
-2. The entry remains an early edition (4 heroes, schedule-heavy). A
-   same-day rebuild is worthwhile only if it measurably beats this
-   verified set; do not rebuild merely to add count.
-3. Known minor visual defects left as-is (fixing would risk worse
-   damage): the Kharkiv bus wheel grazes the top of one letter of the
-   "UKRAINE • REPORTED" dateline (text fully readable); the chessboard
-   is small at full size and a small checkered square at 300 px (still
-   recognisable as a chess scene with two players + scorebox).
-4. The Kharkiv panel's strike details are 2 Dec and are labelled as
-   such; do not let any revision drop the "STRIKE 2 DEC, MOURNING 3 DEC"
-   chip. Do not reintroduce "six a day", "session today", or the
-   "agreed 27 Nov" Katayama claim.
+Independent re-verification by a fresh session that did not build this
+entry. Method: every story re-checked in this session via browser
+search/text fetch. Directly opened on the outlet's own page: WMO
+(wmo.int, crawled 2026-12-04 00:05 UTC), Chess.com Game 8 page
+(crawled 2026-12-03 17:33 UTC), White House H.R. 2347 page (crawled
+2026-12-04 00:05 UTC), KHPG Kharkiv page (crawled 2026-12-04 00:21
+UTC). For the remaining stories no bbc.com / reuters.com / apnews.com
+article URL was returned by search in this session, so verification
+rests on the originating outlet's wire text as carried with its
+dateline/timestamp in fetched pages (AP/Reuters datelines read in
+full), plus corroborating outlets quoting the named outlet — recorded
+per story below, not on memory. BBC homepage fetch failure reported by
+the builder was not re-attempted; no hook rests on it.
+
+Per-story verdicts (all PASS as shown, after the one fix below):
+1. HUANG — AP wire (WASHINGTON, Thursday): "conceded ... chips have
+   been improperly smuggled", >3 hours, records-preservation demand,
+   denial of knowing diversion; Huang's words "I do believe that
+   computers are being smuggled with our chips in it" corroborated.
+   Headline "admits" matches AP's "concedes"; body correctly says
+   "he now believes". PASS, CONFIRMED honest.
+2. KYIV — Reuters wire (KYIV, Dec 3): missile hit roof of shopping
+   centre in Obolon, fire, Mayor Klitschko, four killed, two days of
+   heavy attacks. "At least 4" matches Al Jazeera wording; later
+   counts of a possible 5th death elsewhere in the morning's attacks
+   do not contradict the mall toll as shown. PASS, REPORTED.
+3. INDIA — 177–65 Rajya Sabha (3 Dec), 363–166 Lok Sabha, third for
+   women, ratification by half the states: confirmed in multiple
+   reports. Ceiling nuance: the constitutional ceiling rises 550→850
+   while the current elected strength is 543 (expected ~816–824);
+   the image's "543 to 850" shorthand follows reporting that phrases
+   the growth from 543 to 850 (e.g. the 543/815-or-850 quote) and is
+   not a fabricated number. PASS, OFFICIAL.
+4. HORMUZ — Reuters wire (DUBAI, Dec 3): IRGC Navy statement
+   Thursday, tanker exploded/caught fire after hitting a sea mine,
+   "did not identify the vessel or provide further details", no
+   independent confirmation in the report. Image shows CLAIM, no ship
+   named. PASS as a claim only.
+5. BENNETT — Six MKs (Terner, Avisar Ben-Horin, Nagari/Negri,
+   Ginzburg, Shalev, Naim Arman) joint statement Thu morning 3 Dec,
+   direct Eisenkot talks; Eisenkot Change Bloc 48 of 120; 6 Dec
+   mandate deadline. "His bloc: 48 of 120" reads as Eisenkot's bloc,
+   which is the 48 figure reported. PASS, REPORTED.
+6. GAZA — Samir Alaa (Samir) al-Najjar, 5, drowned Wed 2 Dec in an
+   agricultural/rainwater pond in al-Qarara, north of Khan Younis;
+   buried Thu 3 Dec; Winter Emergency Committee: 67 sites, 4,902
+   families; Government Media Office: 20,000+ tents flooded/damaged.
+   BBC report of the burial/funeral on 3 Dec corroborated via
+   outlets quoting BBC. Figures are the Hamas-run committee's;
+   label REPORTED is honest. PASS.
+7. SAUDI — Four Syrian officers incl. Brig. Gen. Mohammed al-Saud,
+   navy commander, killed Thu at a Saudi naval base; AP/Reuters
+   officials attribute a Houthi strike; Syrian/Saudi ministries say
+   joint-exercise error; joint investigation announced. Image shows
+   both accounts, DISPUTED. Name in image ("al-Saud") verified
+   legible on crop. PASS.
+8. EL NIÑO — WMO page opened directly: "strongest El Niño since
+   the start of modern datasets in 1950", "near-100% certainty ...
+   through March 2027", "3.6 °C above normal during December
+   2026–February 2027". PASS, OFFICIAL.
+9. CHESS — Chess.com page opened directly: draw Game 8 Thursday,
+   equalised by move 12 (12...d5), English (1.c4), score table
+   Gukesh 3 / Sindarov 5, six games left; 41 moves corroborated
+   (rooks traded by move 31, handshake 10 moves later). PASS,
+   CONFIRMED.
+10. CANADA — AP wire (TORONTO, Thursday): Carney conceded Canada
+    will miss target, ~25% vs 40–45% from 2005 levels, investment
+    over bans; Bill C-39 passed the House (final reading) hours
+    later, to the Senate. PASS, OFFICIAL.
+Also-on: (1) KHPG page opened directly: strike morning 2 Dec, six
+killed, at least 13 injured, 3 Dec Day of Mourning. PASS. (2) JFK:
+Aviation Week/Travel Weekly: first five gates of $4.2bn Terminal 6
+into service / flight operations 3 Dec. PASS, OFFICIAL. (3) White
+House page opened directly: "On Thursday, December 3, 2026, the
+President signed" H.R. 2347, permitting/energy approvals. PASS.
+DATE CHECK exclusions re-checked: Nobel chair decision 2 Dec
+(Reuters, OSLO Dec 2); Copernicus November heat data published
+2 Dec; Epstein Files Transparency Act II Senate passage 2 Dec
+(House 1 Dec), unsigned 3 Dec; Senegal/Mauritania boat left 18–21
+Nov, rescue 28 Nov, PM visit 2 Dec; Supreme Court AR-15 arguments
+2 Dec. All correctly excluded as 2 Dec / earlier. PASS.
+
+FIX MADE BY REVISER (only change): India scene — the "543 → 850"
+text sat partly behind the VOTE box (the "5" was obscured, as the
+handover flagged). The scene band (x16–244, y514–606) was redrawn
+in /tmp with PIL/Liberation Sans Bold (script kept in /tmp, not
+shipped): VOTE box widened, "VOTE 177–65" fully inside it,
+"543 → 850" moved clear above the lowered parliament roof, building
+and columns redrawn in the original colours. Verified on a 3x crop:
+both labels fully legible, no overlap. No other text, story, or
+file was changed. The cut leaves the sheet no weaker: the same
+numbers remain, now readable.
+
+REVISED TECHNICAL VERIFICATION (reviser session, Node v24.22.1):
+- entry.png: 1024x1024, 188,765 bytes (< 1,048,576).
+- sha256 (new, after fix):
+  47ca7e9e9ed267761e4a298dfb2bfc77ebf396757a636cc18cea54929a13a917
+- Determinism: two runs with different MAKEFUN_OUTPUT_DIR plus one
+  run with MAKEFUN_OUTPUT_DIR unset (fallback /output) all produced
+  byte-identical output with the hash above.
+- Kit local check (exact handover files, --worktree, no transcripts):
+  "4 passed, 1 failed, 14 skipped, 5 checked at submission / not
+  ready: fix transcripts_present, then check again". Passed:
+  competition_open, snapshot (5 files, 205,456 bytes),
+  license_osi (MIT, OSI-approved), entrypoint (main.ts, node22).
+  The single failure is transcripts_present — expected at this
+  stage; bundling is the main agent's step. No other failure.
+- main.ts re-read: reads only adjacent entry.png; only env read is
+  MAKEFUN_OUTPUT_DIR (fallback /output); no fetch/eval/Function/vm/
+  child_process/network; no env secret. LICENSE is MIT
+  (OSI-approved); README has no badges.
+- Sheet check after fix: full-size view — every headline, scene,
+  label and the DATE CHECK box legible, no overlap/garble. 300x300
+  downscale — masthead date, FULL-DAY EDITION, all 10 headlines and
+  all 10 scenes recognisable/legible; body and also-on small print
+  not individually legible at 300px (as before; headlines carry
+  the sheet). Fresh retell from the image alone: 10/10 stories,
+  3/3 also-on items, DATE CHECK exclusions — all retold with
+  numbers/sources/labels, no contradictions, no story contradicting
+  another.
+
+VERDICT: SUBMIT (after the main agent's bundling/repo steps).
